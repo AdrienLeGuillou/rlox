@@ -45,6 +45,7 @@ operators_x <- c(
 operators_x_starts <- c("!", "=", ">", ">", "<")
 
 white_spaces <- c(" ", "\r", "\t", "\n")
+terminators <- c(white_spaces, ";")
 
 is_alpha <- function(char) char %in% c(LETTERS, letters)
 is_digit <- function(char) char %in% as.character(0:9)
@@ -218,9 +219,9 @@ source = ".
 and some test
  as\" // comments
 var univ = 10.4;
-
 10.3 \"\""
-# source = ",+,.  == >  != . / <= !"
+
+source = "print 12.44.abs() // prints the abs val of the number"
 
 lox_scan(source)
 lox_scan_file("./inst/test.lox")
